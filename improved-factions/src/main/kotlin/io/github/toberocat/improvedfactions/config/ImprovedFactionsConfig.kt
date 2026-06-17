@@ -31,6 +31,7 @@ class ImprovedFactionsConfig(
     var hideDecorativeParticles: Boolean = false,
     var particleTickSpeed: Long = 1,
     var maxClaimRadius: Int = 10,
+    var minClaimDistance: Int = 5,
 ) : PluginConfig() {
 
     override fun reload(plugin: ImprovedFactionsPlugin, config: FileConfiguration) {
@@ -50,6 +51,7 @@ class ImprovedFactionsConfig(
         rankNameRegex = Regex(config.getString("factions.rank-name-regex") ?: "[a-zA-Z ]*")
         guestRankName = config.getString("factions.unsafe.guest-rank-name") ?: guestRankName
         hideDecorativeParticles = config.getBoolean("performance.decorative-particles.hidden", hideDecorativeParticles)
+        minClaimDistance = config.getInt("factions.min-claim-distance", minClaimDistance)
         particleTickSpeed = config.getLong("performance.decorative-particles.tick-speed", particleTickSpeed)
         maxClaimRadius = config.getInt("factions.max-claim-radius", maxClaimRadius)
 

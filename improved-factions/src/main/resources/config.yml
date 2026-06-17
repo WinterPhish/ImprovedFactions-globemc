@@ -44,6 +44,7 @@ factions:
   name-regex: "[a-zA-Z]*" # The regex a faction name has to match. Spaces are supported but strongly discouraged
 
   max-claim-radius: 5 # The maximum square radius a faction can claim at once. Keep it low for performance reasons
+  min-claim-distance: 5 # Minimum number of chunks a claim must be away from any other faction claim. Set to 0 to disable.
   map-width: 20 # The size of the map in chunks that will be displayed when using the /f map command
   map-height: 10 # The size of the map in chunks that will be displayed when using the /f map command
   # Default ranks every faction will receive once created. When modifying it,
@@ -129,6 +130,8 @@ factions:
       breach-progress: 1.0 # This is the progress an intruder adds to the overall siege's progress when joining it
       resistance-progress: .5 # This is the amount of progress a defender is blocking by joining the defense of a siege
       recovery-speed: 1.0 # Define how fast the claim recovers its integrity
+      overclaim-duration-seconds: 180 # Seconds the attacker has to claim the chunk after a successful siege (default 15 minutes)
+      temporary-claim-duration-seconds: 120 # Seconds a chunk claimed under siege overclaim remains claimed before automatically unclaiming (default 15 minutes)
 
   #
   # -------- { Dynmap Module Settings } --------

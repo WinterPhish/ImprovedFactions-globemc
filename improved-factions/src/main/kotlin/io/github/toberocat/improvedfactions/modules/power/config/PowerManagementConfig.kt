@@ -21,6 +21,8 @@ data class PowerManagementConfig(
     var siegeBreachProgress: Double = 1.0,
     var siegeResistanceProgress: Double = .5,
     var siegeClaimRecoverySpeed: Double = 1.0,
+    var siegeOverclaimDurationSeconds: Long = TimeUnit.MINUTES.toSeconds(15),
+    var siegeTemporaryClaimDurationSeconds: Long = TimeUnit.MINUTES.toSeconds(15),
     var allowOverclaim: Boolean = true
 ) {
     private val configPath = "factions.power-management"
@@ -48,6 +50,8 @@ data class PowerManagementConfig(
             config.getUnsignedDouble("$configPath.siege.resistance-progress", siegeResistanceProgress)
         siegeClaimRecoverySpeed =
             config.getUnsignedDouble("$configPath.siege.claim-recovery-speed", siegeClaimRecoverySpeed)
+        siegeOverclaimDurationSeconds = config.getLong("$configPath.siege.overclaim-duration-seconds", siegeOverclaimDurationSeconds)
+        siegeTemporaryClaimDurationSeconds = config.getLong("$configPath.siege.temporary-claim-duration-seconds", siegeTemporaryClaimDurationSeconds)
         allowOverclaim = config.getBoolean("$configPath.allow-overclaim", allowOverclaim)
     }
 }

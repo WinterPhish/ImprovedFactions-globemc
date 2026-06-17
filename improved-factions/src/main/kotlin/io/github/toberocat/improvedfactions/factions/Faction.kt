@@ -20,6 +20,8 @@ import io.github.toberocat.improvedfactions.ranks.FactionRankHandler
 import io.github.toberocat.improvedfactions.api.events.FactionDeleteEvent
 import io.github.toberocat.improvedfactions.api.events.FactionJoinEvent
 import io.github.toberocat.improvedfactions.api.events.FactionLeaveEvent
+import io.github.toberocat.improvedfactions.claims.clustering.position.ChunkPosition
+import io.github.toberocat.improvedfactions.claims.overclaim.ClaimSiegeManager
 import io.github.toberocat.improvedfactions.ranks.listRanks
 import io.github.toberocat.improvedfactions.translation.LocalizationKey
 import io.github.toberocat.improvedfactions.translation.LocalizedException
@@ -248,6 +250,7 @@ class Faction(id: EntityID<Int>) : IntEntity(id) {
     fun claim(chunk: Chunk, announce: Boolean = true): FactionClaim {
         val claim = chunk.getFactionClaim()
         if (!canClaimInWorld(chunk.world.name) || claim?.canClaim() == false) throw CantClaimThisChunkException(chunk)
+        if (!canClaimDistance(chunk)) throw ClaimTooCloseException(chunk)
         powerRaidModule().powerModuleHandle.claimChunk(chunk, this)
 
         val factionId = id.value
@@ -258,7 +261,20 @@ class Faction(id: EntityID<Int>) : IntEntity(id) {
             this.factionId = factionId
         }
 
+        val claimPosition = factionClaim.toPosition()
+        val temporaryOverclaim = ClaimSiegeManager.getTemporaryOverclaim(claimPosition)
+
         factionClaim.factionId = factionId
+        ClaimSiegeManager.clearTemporaryOverclaim(claimPosition)
+        if (temporaryOverclaim?.factionId == factionId) {
+            ClaimSiegeManager.scheduleTemporaryClaim(
+                claimPosition,
+                factionId,
+                temporaryOverclaim.originFactionId,
+                powerRaidModule().config.siegeTemporaryClaimDurationSeconds * 1000
+            )
+        }
+
         BaseModule.claimChunkClusters.insertFactionPosition(
             factionClaim,
             id.value
@@ -272,6 +288,33 @@ class Faction(id: EntityID<Int>) : IntEntity(id) {
             )
         }
         return factionClaim
+    }
+
+    private fun canClaimDistance(chunk: Chunk): Boolean {
+        val minDistance = BaseModule.config.minClaimDistance
+        if (minDistance <= 0) return true
+
+        val temporaryOverclaim = ClaimSiegeManager.getTemporaryOverclaim(
+            ChunkPosition(
+                chunk.x,
+                chunk.z,
+                chunk.world.name
+            )
+        )
+        if (temporaryOverclaim?.factionId == id.value) return true
+
+        val range = minDistance - 1
+        return loggedTransaction {
+            FactionClaim.find {
+                (FactionClaims.world eq chunk.world.name) and
+                        (FactionClaims.factionId neq this@Faction.id.value) and
+                        (FactionClaims.factionId neq noFactionId) and
+                        (FactionClaims.chunkX greaterEq chunk.x - range) and
+                        (FactionClaims.chunkX lessEq chunk.x + range) and
+                        (FactionClaims.chunkZ greaterEq chunk.z - range) and
+                        (FactionClaims.chunkZ lessEq chunk.z + range)
+            }.empty()
+        }
     }
 
     fun bans(): SizedIterable<FactionBan> = FactionBan.find { FactionBans.faction eq id }
