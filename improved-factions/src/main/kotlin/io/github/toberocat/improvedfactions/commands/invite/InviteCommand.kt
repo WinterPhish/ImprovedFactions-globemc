@@ -5,7 +5,6 @@ import io.github.toberocat.improvedfactions.annotations.command.CommandResponse
 import io.github.toberocat.improvedfactions.annotations.command.GeneratedCommandMeta
 import io.github.toberocat.improvedfactions.commands.CommandProcessResult
 import io.github.toberocat.improvedfactions.commands.sendCommandResult
-import io.github.toberocat.improvedfactions.database.DatabaseManager.loggedTransaction
 import io.github.toberocat.improvedfactions.factions.Faction
 import io.github.toberocat.improvedfactions.modules.base.BaseModule
 import io.github.toberocat.improvedfactions.permissions.Permissions
@@ -42,9 +41,6 @@ abstract class InviteCommand : InviteCommandContext() {
 
         val factionRank = rank ?: faction.getDefaultRank()
         faction.invite(inviter.uniqueId, invited.uniqueId, factionRank.id.value)
-        inviter.sendCommandResult(
-            invitedPlayer("player" to (invited.name ?: "unknown"))
-        )
 
         invited.player?.sendCommandResult(
             playerInvited(

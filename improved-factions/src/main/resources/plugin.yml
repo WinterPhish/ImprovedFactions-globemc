@@ -45,7 +45,7 @@ permissions:
     default: true
   factions.commands.version: 
     default: true
-  factions.commands.inviteaccept: 
+  factions.commands.accept: 
     default: true
   factions.commands.invite: 
     default: true
@@ -95,7 +95,7 @@ permissions:
     default: true
   factions.commands.admin.spy: 
     default: true
-  factions.commands.setcheckpoint: 
+  factions.commands.checkpoint.set: 
     default: true
   factions.commands.checkpoint: 
     default: true
@@ -144,7 +144,7 @@ permissions:
       factions.commands.info: true
       factions.commands.list: true
       factions.commands.version: true
-      factions.commands.inviteaccept: true
+      factions.commands.accept: true
       factions.commands.invite: true
       factions.commands.invitediscard: true
       factions.commands.invites: true
@@ -169,7 +169,7 @@ permissions:
       factions.commands.rank.set: true
       factions.commands.chat: true
       factions.commands.admin.spy: true
-      factions.commands.setcheckpoint: true
+      factions.commands.checkpoint.set: true
       factions.commands.checkpoint: true
       factions.commands.sethome: true
       factions.commands.home: true

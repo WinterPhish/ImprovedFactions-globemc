@@ -6,6 +6,7 @@ import io.github.toberocat.improvedfactions.annotations.command.GeneratedCommand
 import io.github.toberocat.improvedfactions.commands.CommandProcessResult
 import io.github.toberocat.improvedfactions.factions.Faction
 import io.github.toberocat.improvedfactions.factions.FactionJoinType
+import io.github.toberocat.improvedfactions.invites.invites
 import io.github.toberocat.improvedfactions.modules.base.BaseModule
 import io.github.toberocat.improvedfactions.user.factionUser
 import org.bukkit.entity.Player
@@ -31,6 +32,14 @@ abstract class JoinCommand : JoinCommandContext() {
         val factionUser = player.factionUser()
         if (factionUser.isInFaction()) {
             return alreadyInFaction()
+        }
+
+        val invite = factionUser.invites().firstOrNull { it.factionId == faction.id.value }
+        if (invite != null) {
+            val rankId = invite.rankId
+            invite.delete()
+            faction.join(player.uniqueId, rankId)
+            return joinedFaction("factionName" to faction.name)
         }
 
         if (faction.factionJoinType != FactionJoinType.OPEN) {

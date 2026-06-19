@@ -10,7 +10,7 @@ import io.github.toberocat.improvedfactions.modules.base.BaseModule
 import org.bukkit.entity.Player
 
 @GeneratedCommandMeta(
-    label = "inviteaccept",
+    label = "accept",
     category = CommandCategory.INVITE_CATEGORY,
     module = BaseModule.MODULE_NAME,
     responses = [
