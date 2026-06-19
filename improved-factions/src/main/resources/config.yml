@@ -32,6 +32,8 @@ modules:
   claim-particles: true
   # This module will allow factions to create alliances with other factions and form wars
   relations: true
+  # This module will allow factions to set and teleport to a checkpoint
+  checkpoint: true
 
 #
 # -------- { Base Module Settings } --------
@@ -65,6 +67,8 @@ factions:
         - manage-claims
         - view-power
         - teleport-home
+        - checkpoint
+        - set-checkpoint
     Admin:
       priority: 100
       default-permissions:

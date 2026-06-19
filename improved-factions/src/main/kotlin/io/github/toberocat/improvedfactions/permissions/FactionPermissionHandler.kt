@@ -16,6 +16,8 @@ object Permissions {
     val TRANSFER_OWNERSHIP = "transfer-ownership".registerAsPermission(Material.BARRIER)
     val SET_HOME = "set-home".registerAsPermission(Material.RED_BED)
     val HOME = "teleport-home".registerAsPermission(Material.WHITE_BED)
+    val SET_CHECKPOINT = "set-checkpoint".registerAsPermission(Material.RED_TULIP)
+    val CHECKPOINT = "checkpoint".registerAsPermission(Material.WHITE_TULIP)
     val SET_JOIN_TYPE = "set-join-type".registerAsPermission(Material.IRON_DOOR)
     val MANAGE_RELATION = "manage-relation".registerAsPermission(Material.IRON_SWORD)
 

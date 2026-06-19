@@ -95,6 +95,10 @@ permissions:
     default: true
   factions.commands.admin.spy: 
     default: true
+  factions.commands.setcheckpoint: 
+    default: true
+  factions.commands.checkpoint: 
+    default: true
   factions.commands.sethome: 
     default: true
   factions.commands.home: 
@@ -165,6 +169,8 @@ permissions:
       factions.commands.rank.set: true
       factions.commands.chat: true
       factions.commands.admin.spy: true
+      factions.commands.setcheckpoint: true
+      factions.commands.checkpoint: true
       factions.commands.sethome: true
       factions.commands.home: true
       factions.commands.admin.power.add: true

@@ -6,6 +6,7 @@ import io.github.toberocat.improvedfactions.commands.executor.CommandExecutor
 import io.github.toberocat.improvedfactions.commands.general.HelpCommandProcessor
 import io.github.toberocat.improvedfactions.modules.base.BaseModule
 import io.github.toberocat.improvedfactions.modules.chat.ChatModule
+import io.github.toberocat.improvedfactions.modules.checkpoint.CheckpointModule
 import io.github.toberocat.improvedfactions.modules.claimparticle.ClaimParticleModule
 import io.github.toberocat.improvedfactions.modules.dynmap.DynmapModule
 import io.github.toberocat.improvedfactions.modules.home.HomeModule
@@ -22,6 +23,7 @@ class ModuleManager(private val plugin: ImprovedFactionsPlugin) {
         DynmapModule.dynmapPair(),
         WildernessModule.wildernessPair(),
         HomeModule.homePair(),
+        CheckpointModule.checkpointPair(),
         ChatModule.chatPair(),
         ClaimParticleModule.claimParticlesPair(),
         RelationsModule.relationsModulePair()
